@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحلة اللغة العربية</title>
+<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+<link rel="apple-touch-icon" href="data:image/svg+xml,[STRIPPED]">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ff6b35">
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{margin:0;background:#FFF7E6;color:#2d2a26;padding-bottom:30px}
+header{background:linear-gradient(135deg,#ff6b35,#ffb347,#4ecdc4);padding:24px 16px;text-align:center;color:white;border-radius:0 0 28px 28px}
+header h1{margin:0;font-size:30px;line-height:1.4}
+.credits{margin:14px auto;max-width:760px;background:white;border:2px dashed #ff6b35;border-radius:18px;padding:14px;text-align:center;font-weight:bold;line-height:1.8}
+.grades{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px}
+.grade-btn{border:none;padding:14px 18px;border-radius:16px;font-size:18px;font-weight:900;cursor:pointer;background:white;box-shadow:0 4px 10px rgba(0,0,0,.1)}
+.grade-btn.active{background:#4ecdc4;color:white}
+.card{max-width:760px;margin:10px auto;background:white;border-radius:22px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.lesson{border:1px solid #ffe0b2;border-radius:16px;padding:12px;margin:10px 0;background:#fffaf0}
+.lesson button{border:none;background:#ff6b35;color:white;padding:9px 16px;border-radius:12px;font-weight:bold;cursor:pointer}
+</style>
+</head>
+<body>
+<header><h1>📚 رحلة اللغة العربية 📚<br>من الخامس حتى العاشر</h1><p>منهاج فلسطين 🇵🇸</p></header>
+<div class="credits">💡 أفكار وإعداد المعلم: <b>محمد شحاتيت</b><br>💻 برمجة وتنسيق: <b>إياد الشحاتيت</b></div>
+<div class="grades" id="grades"></div>
+<div class="card" id="main"></div>
+<footer style="text-align:center;padding:18px;color:#777">صُنع بحب في فلسطين 🇵🇸</footer>
+<script>
+const data={5:{title:"الصف الخامس",lessons:[{t:"القراءة: فلسطين أرضي",d:"نقرأ بطلاقة ونفهم الفكرة الرئيسية."},{t:"القواعد: الجملة الاسمية والفعلية",d:"الاسمية تبدأ باسم، والفعلية تبدأ بفعل."}]},6:{title:"الصف السادس",lessons:[{t:"القراءة: القدس عاصمة فلسطين",d:"نقرأ ونستخرج الأفكار."},{t:"القواعد: الفاعل والمفعول به",d:"الفاعل مرفوع والمفعول به منصوب."}]},7:{title:"الصف السابع",lessons:[{t:"القراءة: من أعلام فلسطين",d:"نتعرف على شخصيات أثرت في الأدب."},{t:"القواعد: المبتدأ والخبر",d:"المبتدأ والخبر مرفوعان."}]},8:{title:"الصف الثامن",lessons:[{t:"النصوص: الشعر الفلسطيني",d:"نحفظ أبياتاً ونتذوق موسيقاها."},{t:"القواعد: إن وأخواتها",d:"إنّ تنصب المبتدأ وترفع الخبر."}]},9:{title:"الصف التاسع",lessons:[{t:"القراءة: القضية في الأدب",d:"نحلل النصوص ونناقش الأفكار."},{t:"القواعد: كان وأخواتها",d:"كان ترفع المبتدأ وتنصب الخبر."}]},10:{title:"الصف العاشر",lessons:[{t:"النصوص: الأدب الحديث",d:"ندرس الشعر والنثر ونربطه بالواقع."},{t:"القواعد: الممنوع من الصرف",d:"أسماء لا تنوّن وتُجر بالفتحة."}]}};
+let cur=5;const gDiv=document.getElementById('grades');
+for(let g=5;g<=10;g++){let b=document.createElement('button');b.className='grade-btn'+(g==5?' active':'');b.textContent='الصف '+g;b.onclick=()=>{cur=g;document.querySelectorAll('.grade-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()};gDiv.appendChild(b)}
+function render(){let d=data[cur];let h=`<h2>${d.title}</h2>`;d.lessons.forEach(L=>{h+=`<div class="lesson"><h3>${L.t}</h3><p>${L.d}</p><button onclick="alert('🎉 أحسنت يا بطل!')">أنا فهمت الدرس ⭐</button></div>`});document.getElementById('main').innerHTML=h}
+render();
+</script>
+</body>
+</html>
